@@ -32,6 +32,7 @@ A [pi](https://github.com/badlogic/pi-mono) extension that adds [IO Intelligence
 | Inkling 2 Mini | `thinkingmachines/inkling-2-mini` | 262K | 66K | ✅ | ✅ | ✅ | $0.10 | $0.40 |
 | MiMo-V2.6-Flash | `XiaomiMiMo/MiMo-V2.6-Flash` | 1.0M | 131K | ✅ | ✅ | ✅ | $0.16 | $0.32 |
 | GLM 5.3 Flash | `zai-org/GLM-5.3-Flash` | 262K | 131K | ✅ | ✅ | ✅ | $0.15 | $0.88 |
+| Ergo | `Amazon-FMR/Ergo` | 1.0M | 131K | ❌ | ✅ | ✅ | $1.00 | $3.00 |
 | DeepSeek R1 0528 | `deepseek-ai/DeepSeek-R1-0528` | 128K | 128K | ❌ | ✅ | ✅ | $0.52 | $2.21 |
 | DeepSeek V3.2 | `deepseek-ai/DeepSeek-V3.2` | 164K | 164K | ❌ | ✅ | ✅ | $1.50 | $2.25 |
 | DeepSeek V4 Flash | `deepseek-ai/DeepSeek-V4-Flash` | 33K | 33K | ❌ | ✅ | ✅ | $0.29 | $0.56 |
