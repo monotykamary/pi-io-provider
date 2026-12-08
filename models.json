@@ -178,6 +178,29 @@
     }
   },
   {
+    "id": "Qwen/Qwen4-35B-A3B",
+    "name": "Qwen4 35B A3B",
+    "reasoning": true,
+    "input": [
+      "text",
+      "image"
+    ],
+    "cost": {
+      "input": 0.06,
+      "output": 0.36,
+      "cacheRead": 0.003,
+      "cacheWrite": 0
+    },
+    "contextWindow": 262144,
+    "maxTokens": 65536,
+    "compat": {
+      "supportsStore": false,
+      "supportsDeveloperRole": false,
+      "maxTokensField": "max_tokens",
+      "supportsReasoningEffort": true
+    }
+  },
+  {
     "id": "thinkingmachines/inkling-2-mini",
     "name": "Inkling 2 Mini",
     "reasoning": true,
