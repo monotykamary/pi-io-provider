@@ -1,6 +1,6 @@
 {
   "name": "pi-io-provider",
-  "version": "1.1.102",
+  "version": "1.1.103",
   "description": "IO Intelligence provider extension for pi - Access DeepSeek, Kimi, GLM, Llama, Qwen, Mistral, and more through the IO Intelligence API",
   "type": "module",
   "main": "index.ts",
@@ -39,7 +39,7 @@
     "brace-expansion": "5.0.12"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.9.1",
+    "@earendil-works/pi-coding-agent": "1.10.0",
     "@types/node": "^25.9.1",
     "typescript": "6.0.3",
     "vitest": "4.1.7"
