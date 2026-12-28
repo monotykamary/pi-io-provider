@@ -1,6 +1,6 @@
-// Offline Pi 1.10.0 manifest, lifecycle, catalog and real transport regression.
+// Offline Pi 1.12.0 manifest, lifecycle, catalog and real transport regression.
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -14,17 +14,26 @@ process.env.PI_CODING_AGENT_DIR = home;
 globalThis.fetch = async () => new Response('', { status: 503 });
 let session;
 try {
+  // Keep the offline transport probe usable when the upstream catalog is empty.
+  if (JSON.parse(await readFile(join(root, 'models.json'), 'utf8')).length === 0) {
+    await mkdir(join(home, 'cache'), { recursive: true });
+    await writeFile(join(home, 'cache', 'io-intelligence-models.json'), JSON.stringify([{
+      id: "cached-chat", name: "Cached Chat", reasoning: false, input: ["text"],
+      cost: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0 },
+      contextWindow: 65536, maxTokens: 4096,
+    }]));
+  }
   const host = process.env.PI1_HOST_PACKAGE;
   const hostEntry = process.env.PI1_HOST_ENTRY === 'bundle' ? 'dist/bundle/index.js' : 'dist/index.js';
   const sdk = await import(host ? pathToFileURL(join(host, hostEntry)).href : '@earendil-works/pi-coding-agent');
   const { createAgentSession, DefaultResourceLoader, ModelRuntime, SessionManager, SettingsManager, VERSION } = sdk;
-  assert.equal(VERSION, '1.10.0', 'executing host version');
-  assert.equal((await import('@earendil-works/pi-coding-agent')).VERSION, '1.10.0', 'development host version');
+  assert.equal(VERSION, '1.12.0', 'executing host version');
+  assert.equal((await import('@earendil-works/pi-coding-agent')).VERSION, '1.12.0', 'development host version');
   const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));
   for (const name of ['@earendil-works/pi-ai', '@earendil-works/pi-agent-core', '@earendil-works/pi-coding-agent', '@earendil-works/pi-tui', 'typebox']) {
     assert.equal(manifest.dependencies?.[name], undefined, `${name}: do not bundle host packages`);
     if (manifest.peerDependencies?.[name] !== undefined) assert.equal(manifest.peerDependencies[name], '*');
-    if (name !== 'typebox' && manifest.devDependencies?.[name]) assert.equal(manifest.devDependencies[name], '1.10.0');
+    if (name !== 'typebox' && manifest.devDependencies?.[name]) assert.equal(manifest.devDependencies[name], '1.12.0');
   }
   const settingsManager = SettingsManager.inMemory({ packages: [root], compaction: { enabled: false }, retry: { enabled: false } });
   const resourceLoader = new DefaultResourceLoader({ cwd: home, agentDir: home, settingsManager,
